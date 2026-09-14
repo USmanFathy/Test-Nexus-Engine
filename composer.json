@@ -10,7 +10,8 @@
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
-        "nexus-smart-solutions/crud-engine": "^1.0"
+        "nexus-smart-solutions/crud-engine": "^1.0",
+        "nexus/bulk-imports": "@dev"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -83,6 +84,15 @@
             "php-http/discovery": true
         }
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "app/packages/nexus/enterprise-import-export",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
     "minimum-stability": "stable",
     "prefer-stable": true
 }

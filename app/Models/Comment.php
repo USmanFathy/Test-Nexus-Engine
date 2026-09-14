@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Nexus\CrudEngine\Contracts\Capabilities\HasManyRelations;
 
 class Comment extends Model implements HasManyRelations
@@ -12,7 +13,10 @@ class Comment extends Model implements HasManyRelations
     {
         return $this->hasMany(Reply::class,'comment_id','id');
     }
-
+    public function post(): BelongsTo
+    {
+        return $this->belongsTo(Post::class);
+    }
     public function getHasManyRelations(): array
     {
         return [

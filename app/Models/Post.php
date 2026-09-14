@@ -26,6 +26,7 @@ class Post extends Model implements FileUpload , HasManyRelations ,ManyToManyRel
     {
         return 'posts';
     }
+
     public function comments()
     {
         return $this->hasMany(Comment::class);
